@@ -1,4 +1,13 @@
 export * from './theme';
 export * from './lib/ciri-ui';
 export * from './lib/button';
+export * from './lib/badge';
+export * from './lib/callout';
+export * from './lib/dialog';
+export * from './lib/input';
+export * from './lib/field';
+export * from './lib/select';
+export * from './lib/checkbox';
+export * from './lib/radio-group';
+export * from './lib/tabs';
 export * as BaseUI from '@base-ui/react';
