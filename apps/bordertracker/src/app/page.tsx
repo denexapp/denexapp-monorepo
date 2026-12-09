@@ -1,18 +1,59 @@
-import { Button, CiriUi } from '@denexapp/ciri-ui';
+import Link from 'next/link';
+import { headers } from 'next/headers';
+import { Badge, Button, CiriUi } from '@denexapp/ciri-ui';
+import { PasskeyAuthActions } from '@/components/passkey-auth-actions';
+import { auth } from '@/lib/auth';
+import { linkReset, row, stack } from './auth.css';
 import { actionsRow, mainContent, pageContainer } from './page.css';
 
-export default function HomePage() {
+export default async function HomePage() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
   return (
     <div className={pageContainer}>
       <main className={mainContent}>
         <CiriUi
           title="BorderTracker"
-          description="Next.js 16 application initialized in the monorepo and styled with @denexapp/ciri-ui and Vanilla Extract."
+          description="Keep a clean, private timeline of your cross-border arrivals, departures, border checkpoints, and travel documents."
           elevation="surface0"
         >
-          <div className={actionsRow}>
-            <Button variant="primary">Get Started</Button>
-            <Button variant="secondary">Documentation</Button>
+          <div className={stack}>
+            <div className={row}>
+              <Badge variant="accent" size="md">
+                Passkey-only Auth
+              </Badge>
+              <Badge variant="success" size="md">
+                Smart Movement Heuristics
+              </Badge>
+              <Badge variant="neutral" size="md">
+                Custom Checkpoints
+              </Badge>
+              <Badge variant="neutral" size="md">
+                Travel Documents
+              </Badge>
+            </div>
+
+            {session ? (
+              <div className={stack}>
+                <p>
+                  Signed in as <strong>{session.user.name}</strong>.
+                </p>
+                <div className={actionsRow}>
+                  <Link href="/dashboard" className={linkReset}>
+                    <Button variant="primary">Open Dashboard</Button>
+                  </Link>
+                  <Link href="/movements" className={linkReset}>
+                    <Button variant="secondary">View Movements</Button>
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <div className={actionsRow}>
+                <PasskeyAuthActions redirectTo="/dashboard" />
+              </div>
+            )}
           </div>
         </CiriUi>
       </main>

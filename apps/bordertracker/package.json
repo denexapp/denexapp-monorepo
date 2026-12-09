@@ -5,13 +5,23 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "db:auth-schema": "npx auth@latest generate --config src/lib/auth.ts --output src/db/auth-schema.ts --yes",
+    "db:generate": "dotenv -e .env.local -- drizzle-kit generate",
+    "db:push": "dotenv -e .env.local -- drizzle-kit push",
+    "db:migrate": "dotenv -e .env.local -- drizzle-kit migrate",
+    "db:seed": "dotenv -e .env.local -- ts-node --transpile-only -P tsconfig.seed.json src/db/seed.ts",
+    "db:studio": "dotenv -e .env.local -- drizzle-kit studio"
   },
   "dependencies": {
+    "@better-auth/passkey": "^1.7.29",
     "@denexapp/ciri-ui": "workspace:*",
+    "@neondatabase/serverless": "^1.2.2",
     "@vanilla-extract/css": "^1.21.3",
     "@vercel/speed-insights": "^2.0.0",
-    "next": "16.4.2",
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "^0.45.4",
+    "next": "16.4.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -19,7 +29,9 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@vanilla-extract/next-plugin": "latest"
+    "@vanilla-extract/next-plugin": "latest",
+    "dotenv-cli": "^11.1.0",
+    "drizzle-kit": "^0.31.11"
   },
   "nx": {
     "name": "bordertracker"

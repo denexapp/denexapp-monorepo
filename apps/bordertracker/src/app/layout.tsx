@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { headers } from 'next/headers';
 import { ThemeProvider } from '@denexapp/ciri-ui';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { SiteHeader } from '@/components/site-header';
+import { auth } from '@/lib/auth';
 import './globals.css';
+import { appShell } from './page.css';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -16,19 +20,36 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'BorderTracker',
-  description: 'BorderTracker application powered by Next.js and @denexapp/ciri-ui',
+  description:
+    'Track cross-border arrivals, departures, checkpoints, and travel documents with passkey-only authentication.',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <ThemeProvider mode="light" density="default">
-          {children}
+          <div className={appShell}>
+            <SiteHeader
+              user={
+                session?.user
+                  ? {
+                      id: session.user.id,
+                      name: session.user.name,
+                    }
+                  : null
+              }
+            />
+            {children}
+          </div>
         </ThemeProvider>
         <SpeedInsights />
       </body>

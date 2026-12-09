@@ -7,3 +7,15 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Domain Documentation
+
+Before designing schemas, writing domain logic, or changing entity workflows in `apps/bordertracker`, read the domain router:
+
+- **Domain Router**: [docs/domain/README.md](./docs/domain/README.md)
+
+## UI & App Structure Documentation
+
+Before adding or modifying routes, layouts, pages, or navigation in `apps/bordertracker`, read the UI router:
+
+- **UI Router**: [docs/ui/README.md](./docs/ui/README.md)
