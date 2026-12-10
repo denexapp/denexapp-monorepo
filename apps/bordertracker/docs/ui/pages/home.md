@@ -26,12 +26,12 @@ Public welcome page introducing BorderTracker with direct passkey authentication
 
 ## Actions
 
-| Action         | Trigger                        | Target / Process                                         | Success Behavior                                 | Error Behavior                        |
-| :------------- | :----------------------------- | :------------------------------------------------------- | :----------------------------------------------- | :------------------------------------ |
-| Sign in        | Click "Sign in with Passkey"   | `authClient.signIn.passkey()`                            | `router.push('/dashboard')` + `router.refresh()` | Render `Callout` (`variant="danger"`) |
-| Create account | Click "Create Passkey Account" | `authClient.passkey.addPasskey({ createSession: true })` | `router.push('/dashboard')` + `router.refresh()` | Render `Callout` (`variant="danger"`) |
-| Open dashboard | Click "Open Dashboard"         | `/dashboard` ([Dashboard](./dashboard.md))               | Client navigation                                | N/A                                   |
-| View movements | Click "View Movements"         | `/movements` ([Movements](./movements.md))               | Client navigation                                | N/A                                   |
+| Action         | Trigger                        | Target / Process                                                                                          | Success Behavior                                 | Error Behavior                        |
+| :------------- | :----------------------------- | :-------------------------------------------------------------------------------------------------------- | :----------------------------------------------- | :------------------------------------ |
+| Sign in        | Click "Sign in with Passkey"   | `authClient.signIn.passkey()`                                                                             | `router.push('/dashboard')` + `router.refresh()` | Render `Callout` (`variant="danger"`) |
+| Create account | Click "Create Passkey Account" | Open display-name `Dialog`, then submit `authClient.passkey.addPasskey({ createSession: true, context })` | `router.push('/dashboard')` + `router.refresh()` | Render `Callout` (`variant="danger"`) |
+| Open dashboard | Click "Open Dashboard"         | `/dashboard` ([Dashboard](./dashboard.md))                                                                | Client navigation                                | N/A                                   |
+| View movements | Click "View Movements"         | `/movements` ([Movements](./movements.md))                                                                | Client navigation                                | N/A                                   |
 
 ## UI States
 
@@ -45,4 +45,4 @@ Public welcome page introducing BorderTracker with direct passkey authentication
 ## Invariants
 
 - MUST: Remain publicly accessible without requiring an active session.
-- NEVER: Require email, username, or password fields for authentication.
+- NEVER: Require email or password fields for authentication; account creation only prompts for a preferred display name pre-filled with a random alias.

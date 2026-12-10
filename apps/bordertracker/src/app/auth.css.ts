@@ -115,3 +115,19 @@ export const input = style({
 export const linkReset = style({
   textDecoration: 'none',
 });
+
+export const inputActionRow = style({
+  display: 'flex',
+  alignItems: 'center',
+  gap: vars.space['2'],
+});
+
+export const inputGrow = style({
+  flex: '1 1 auto',
+  minWidth: vars.space['0'],
+});
+
+export const randomButton = style({
+  flexShrink: 0,
+  whiteSpace: 'nowrap',
+});

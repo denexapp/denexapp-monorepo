@@ -41,6 +41,8 @@ const AUTH_NAV_ITEMS = [
 export function SiteHeader({ user }: SiteHeaderProps) {
   const pathname = usePathname();
   const [authDialogOpen, setAuthDialogOpen] = useState(false);
+  const [authDialogStep, setAuthDialogStep] = useState<'actions' | 'create'>('actions');
+  const [authBusy, setAuthBusy] = useState(false);
 
   return (
     <header className={headerRoot}>
@@ -86,19 +88,39 @@ export function SiteHeader({ user }: SiteHeaderProps) {
         </div>
       </div>
 
-      <Dialog open={authDialogOpen} onOpenChange={setAuthDialogOpen}>
-        <DialogContent size="sm">
+      <Dialog
+        open={authDialogOpen}
+        onOpenChange={(open) => {
+          if (!open && authBusy) return;
+          setAuthDialogOpen(open);
+          if (!open) {
+            setAuthDialogStep('actions');
+          }
+        }}
+      >
+        <DialogContent size="sm" showCloseButton={!authBusy}>
           <DialogHeader>
-            <DialogTitle>Sign in with Passkey</DialogTitle>
+            <DialogTitle>
+              {authDialogStep === 'create' ? 'How should we refer to you?' : 'Sign in with Passkey'}
+            </DialogTitle>
             <DialogDescription>
-              Use an existing passkey or create a new passkey account — no email or password
-              required.
+              {authDialogStep === 'create'
+                ? 'This name is saved in your passkey description and shown on your BorderTracker profile. You can change it later in Account settings.'
+                : 'Use an existing passkey or create a new passkey account — no email or password required.'}
             </DialogDescription>
           </DialogHeader>
-          <PasskeyAuthActions
-            redirectTo={pathname === '/' ? '/dashboard' : undefined}
-            onSuccess={() => setAuthDialogOpen(false)}
-          />
+          {authDialogOpen ? (
+            <PasskeyAuthActions
+              inDialog
+              redirectTo={pathname === '/' ? '/dashboard' : undefined}
+              onStepChange={setAuthDialogStep}
+              onBusyChange={setAuthBusy}
+              onSuccess={() => {
+                setAuthDialogOpen(false);
+                setAuthDialogStep('actions');
+              }}
+            />
+          ) : null}
         </DialogContent>
       </Dialog>
     </header>

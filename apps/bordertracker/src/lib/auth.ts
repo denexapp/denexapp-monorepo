@@ -5,6 +5,7 @@ import { nextCookies } from 'better-auth/next-js';
 import { getAuthenticatorName, passkey } from '@better-auth/passkey';
 import { db } from '@/db';
 import * as schema from '@/db/schema';
+import { pickRandomFunnyName, sanitizeDisplayName } from '@/lib/funny-names';
 
 function resolveBaseURL(): string | undefined {
   if (process.env.BETTER_AUTH_URL) {
@@ -36,9 +37,9 @@ export const auth = betterAuth({
       },
       registration: {
         requireSession: false,
-        resolveUser: async () => {
+        resolveUser: async ({ context }) => {
           const ephemeralId = crypto.randomUUID();
-          const label = `BorderTracker #${ephemeralId.slice(0, 4).toUpperCase()}`;
+          const label = sanitizeDisplayName(context) ?? pickRandomFunnyName();
           return {
             id: ephemeralId,
             name: label,
