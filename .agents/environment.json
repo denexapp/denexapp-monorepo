@@ -1,0 +1,3 @@
+{
+  "install": "CI=true PNPM_CONFIG_ALLOW_BUILDS='{\"nx\":true,\"esbuild\":true,\"@swc/core\":false}' pnpm install --frozen-lockfile"
+}
