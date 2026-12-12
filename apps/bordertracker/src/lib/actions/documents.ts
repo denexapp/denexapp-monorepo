@@ -25,7 +25,6 @@ function isUuid(value: string): boolean {
 function revalidateDocumentPaths() {
   revalidatePath('/account');
   revalidatePath('/movements');
-  revalidatePath('/dashboard');
 }
 
 async function validateDocumentInput(

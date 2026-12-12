@@ -12,7 +12,7 @@ import {
 } from '@/lib/domain/queries';
 import { linkReset, row, stack } from '../../auth.css';
 import { appContainer } from '../../page.css';
-import { resolveFlowStep, resolveReturnHref } from './flow-steps';
+import { resolveFlowStep } from './flow-steps';
 import { NewMovementFlowClient } from './new-movement-flow-client';
 
 interface NewMovementPageProps {
@@ -43,8 +43,6 @@ export default async function NewMovementPage({ searchParams }: NewMovementPageP
 
   const rawId = getParam(resolvedParams.id)?.trim() || undefined;
   const rawStep = getParam(resolvedParams.step);
-  const rawFrom = getParam(resolvedParams.from);
-  const returnHref = resolveReturnHref(rawFrom);
 
   const initialMovement = rawId ? (movements.find((m) => m.id === rawId) ?? null) : null;
 
@@ -86,7 +84,6 @@ export default async function NewMovementPage({ searchParams }: NewMovementPageP
       currentUserId={session.user.id}
       initialMovement={initialMovement}
       initialStep={initialStep}
-      returnHref={returnHref}
       defaults={defaults}
       regions={regions}
       checkpoints={checkpoints}

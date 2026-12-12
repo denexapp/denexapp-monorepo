@@ -41,17 +41,17 @@ export default async function HomePage() {
                   Signed in as <strong>{session.user.name}</strong>.
                 </p>
                 <div className={actionsRow}>
-                  <Link href="/dashboard" className={linkReset}>
-                    <Button variant="primary">Open Dashboard</Button>
-                  </Link>
                   <Link href="/movements" className={linkReset}>
-                    <Button variant="secondary">View Movements</Button>
+                    <Button variant="primary">View Movements</Button>
+                  </Link>
+                  <Link href="/movements/new" className={linkReset}>
+                    <Button variant="secondary">+ Add movement</Button>
                   </Link>
                 </div>
               </div>
             ) : (
               <div className={actionsRow}>
-                <PasskeyAuthActions redirectTo="/dashboard" />
+                <PasskeyAuthActions redirectTo="/movements" />
               </div>
             )}
           </div>

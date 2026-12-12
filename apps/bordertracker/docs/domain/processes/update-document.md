@@ -24,7 +24,7 @@ Server Action `updateDocument` (`src/lib/actions/documents.ts`) — invoked from
    - Reject `mainDocumentId === id` (`VALIDATION_ERROR`).
    - Verify parent belongs to `session.user.id`.
    - Walk the `mainDocumentId` ancestor chain to ensure setting `mainDocumentId` does not introduce a cycle (`VALIDATION_ERROR`).
-4. Update `document` row and revalidate `/account`, `/movements`, and `/dashboard`.
+4. Update `document` row and revalidate `/account` and `/movements`.
 
 ## Postconditions
 

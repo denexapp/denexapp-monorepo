@@ -35,7 +35,7 @@ Server Action `createCrossBorderMovement` (`src/lib/actions/movements.ts`) — i
    - Verify any referenced `borderCheckpointId` is either predefined (`userId IS NULL`) or owned by `session.user.id`, and if `regionId` is set, `checkpoint.regionId === regionId`.
    - Verify `proofOfCrossingDocumentId` and every `documentId` in `documentIds` belong to `session.user.id`.
    - Insert the `crossBorderMovement` row and deduplicated `crossBorderMovementDocument` join rows.
-4. Revalidate `/dashboard`, `/movements`, `/movements/new`, and `/account`, and return the created movement.
+4. Revalidate `/movements`, `/movements/new`, and `/account`, and return the created movement.
 
 ## Postconditions
 

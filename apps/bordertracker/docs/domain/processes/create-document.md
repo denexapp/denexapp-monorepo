@@ -22,7 +22,7 @@ Server Action `createDocument` (`src/lib/actions/documents.ts`) — invoked from
 3. If `regionId` is set, verify the [Region](../entities/region.md) exists.
 4. If `mainDocumentId` is set, verify the parent [Document](../entities/document.md) exists and belongs to `session.user.id`.
 5. Insert the `document` row owned by `session.user.id`.
-6. Revalidate `/account`, `/movements`, and `/dashboard` and return the created document.
+6. Revalidate `/account` and `/movements` and return the created document.
 
 ## Postconditions
 

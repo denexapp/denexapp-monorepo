@@ -22,16 +22,16 @@ Public welcome page introducing BorderTracker with direct passkey authentication
    - Title ("BorderTracker") and overview of border crossing tracking, smart heuristics, custom checkpoints, and travel documents.
    - Feature summary list using `@denexapp/ciri-ui` `Badge` indicators.
    - **When Unauthenticated**: Renders `PasskeyAuthActions` ("Sign in with Passkey" primary button + "Create Passkey Account" secondary button + inline error `Callout`).
-   - **When Authenticated**: Renders greeting for `session.user.name` with "Open Dashboard" (`/dashboard`) and "View Movements" (`/movements`) buttons.
+   - **When Authenticated**: Renders greeting for `session.user.name` with "View Movements" (`/movements`) and "+ Add movement" (`/movements/new`) buttons.
 
 ## Actions
 
 | Action         | Trigger                        | Target / Process                                                                                          | Success Behavior                                 | Error Behavior                        |
 | :------------- | :----------------------------- | :-------------------------------------------------------------------------------------------------------- | :----------------------------------------------- | :------------------------------------ |
-| Sign in        | Click "Sign in with Passkey"   | `authClient.signIn.passkey()`                                                                             | `router.push('/dashboard')` + `router.refresh()` | Render `Callout` (`variant="danger"`) |
-| Create account | Click "Create Passkey Account" | Open display-name `Dialog`, then submit `authClient.passkey.addPasskey({ createSession: true, context })` | `router.push('/dashboard')` + `router.refresh()` | Render `Callout` (`variant="danger"`) |
-| Open dashboard | Click "Open Dashboard"         | `/dashboard` ([Dashboard](./dashboard.md))                                                                | Client navigation                                | N/A                                   |
+| Sign in        | Click "Sign in with Passkey"   | `authClient.signIn.passkey()`                                                                             | `router.push('/movements')` + `router.refresh()` | Render `Callout` (`variant="danger"`) |
+| Create account | Click "Create Passkey Account" | Open display-name `Dialog`, then submit `authClient.passkey.addPasskey({ createSession: true, context })` | `router.push('/movements')` + `router.refresh()` | Render `Callout` (`variant="danger"`) |
 | View movements | Click "View Movements"         | `/movements` ([Movements](./movements.md))                                                                | Client navigation                                | N/A                                   |
+| Add movement   | Click "+ Add movement"         | `/movements/new` ([New Movement](./new-movement.md))                                                      | Client navigation                                | N/A                                   |
 
 ## UI States
 

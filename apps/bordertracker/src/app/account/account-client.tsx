@@ -34,8 +34,7 @@ import { createDocument, deleteDocument, updateDocument } from '@/lib/actions/do
 import { authClient } from '@/lib/auth-client';
 import type { BorderCheckpointDto, DocumentDto, RegionDto } from '@/lib/domain/types';
 import { helperText, passkeyMeta, row, rowBetween, sectionTitle, stack } from '../auth.css';
-import { headerRow, pageSubtitle, pageTitle, titleBlock } from '../dashboard/dashboard.css';
-import { appContainer } from '../page.css';
+import { appContainer, headerRow, pageSubtitle, pageTitle, titleBlock } from '../page.css';
 import {
   accountSectionGrid,
   formStack,

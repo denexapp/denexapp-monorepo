@@ -15,7 +15,6 @@ function isUuid(value: string): boolean {
 function revalidateCheckpointPaths() {
   revalidatePath('/account');
   revalidatePath('/movements');
-  revalidatePath('/dashboard');
 }
 
 export async function createBorderCheckpoint(input: {

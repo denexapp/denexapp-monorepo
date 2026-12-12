@@ -21,7 +21,7 @@ Server Action `deleteDocument` (`src/lib/actions/documents.ts`) — invoked from
 1. Verify session; abort with `UNAUTHORIZED` if missing.
 2. Fetch target document by `id`; abort with `NOT_FOUND` if missing or `FORBIDDEN` if owned by another user.
 3. Delete the `document` record (child documents' `mainDocumentId` and movements' `proofOfCrossingDocumentId` become `null`; `crossBorderMovementDocument` join rows cascade automatically).
-4. Revalidate `/account`, `/movements`, and `/dashboard`.
+4. Revalidate `/account` and `/movements`.
 
 ## Postconditions
 

@@ -23,7 +23,7 @@ Server Action `updateBorderCheckpoint` (`src/lib/actions/checkpoints.ts`) — in
 2. Fetch target checkpoint by `id`; abort with `NOT_FOUND` if missing, `FORBIDDEN` if `userId === null` (predefined) or owned by another user.
 3. If `regionId` changed, check referencing [CrossBorderMovement](../entities/cross-border-movement.md) rows; abort with `CONFLICT` if any referencing movement has a different `regionId`.
 4. Check `(regionId, name)` uniqueness against predefined checkpoints and the user's other custom checkpoints; abort with `CONFLICT` on collision.
-5. Update `borderCheckpoint` and revalidate `/account`, `/movements`, and `/dashboard`.
+5. Update `borderCheckpoint` and revalidate `/account` and `/movements`.
 
 ## Postconditions
 

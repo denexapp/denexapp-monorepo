@@ -44,3 +44,31 @@ export const actionsRow = style({
   gap: vars.space['3'],
   marginTop: vars.space['4'],
 });
+
+export const headerRow = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: vars.space['4'],
+});
+
+export const titleBlock = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: vars.space['1'],
+});
+
+export const pageTitle = style({
+  margin: vars.space['0'],
+  fontSize: vars.font.size['2xl'],
+  fontWeight: vars.font.weight.bold,
+  lineHeight: vars.font.lineHeight.tight,
+  color: vars.color.text.primary,
+});
+
+export const pageSubtitle = style({
+  margin: vars.space['0'],
+  fontSize: vars.font.size.sm,
+  color: vars.color.text.secondary,
+});

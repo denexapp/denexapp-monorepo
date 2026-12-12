@@ -14,6 +14,7 @@ import {
 } from '@denexapp/ciri-ui';
 import { PasskeyAuthActions } from './passkey-auth-actions';
 import {
+  addMovementButton,
   brandGroup,
   brandLink,
   headerInner,
@@ -33,7 +34,6 @@ interface SiteHeaderProps {
 }
 
 const AUTH_NAV_ITEMS = [
-  { href: '/dashboard', label: 'Dashboard' },
   { href: '/movements', label: 'Movements' },
   { href: '/account', label: 'Account' },
 ] as const;
@@ -74,12 +74,23 @@ export function SiteHeader({ user }: SiteHeaderProps) {
 
         <div className={rightGroup}>
           {user ? (
-            <Link href="/account" className={userPill}>
-              <span>{user.name}</span>
-              <Badge variant="accent" size="sm">
-                Passkey
-              </Badge>
-            </Link>
+            <>
+              <Button
+                variant="primary"
+                size="sm"
+                nativeButton={false}
+                render={<Link href="/movements/new" />}
+                className={addMovementButton}
+              >
+                + Add movement
+              </Button>
+              <Link href="/account" className={userPill}>
+                <span>{user.name}</span>
+                <Badge variant="accent" size="sm">
+                  Passkey
+                </Badge>
+              </Link>
+            </>
           ) : (
             <Button variant="primary" size="sm" onClick={() => setAuthDialogOpen(true)}>
               Sign in
@@ -112,7 +123,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
           {authDialogOpen ? (
             <PasskeyAuthActions
               inDialog
-              redirectTo={pathname === '/' ? '/dashboard' : undefined}
+              redirectTo={pathname === '/' ? '/movements' : undefined}
               onStepChange={setAuthDialogStep}
               onBusyChange={setAuthBusy}
               onSuccess={() => {

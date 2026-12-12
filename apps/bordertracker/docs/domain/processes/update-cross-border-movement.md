@@ -28,7 +28,7 @@ Server Action `updateCrossBorderMovement` (`src/lib/actions/movements.ts`) — i
    - Verify ownership of `proofOfCrossingDocumentId` and all `documentIds`.
    - Derive `name` via `formatMovementName(type, date)` if submitted `name` is empty.
    - Update `crossBorderMovement` and replace `crossBorderMovementDocument` join rows with the deduplicated `documentIds` set.
-4. Revalidate `/dashboard`, `/movements`, `/movements/new`, and `/account`, and return the updated movement.
+4. Revalidate `/movements`, `/movements/new`, and `/account`, and return the updated movement.
 
 ## Postconditions
 
