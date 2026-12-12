@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   Badge,
@@ -31,10 +32,9 @@ import {
   type BorderCheckpointDto,
   type CrossBorderMovementDto,
   type DocumentDto,
-  type MovementDefaults,
   type RegionDto,
 } from '@/lib/domain/types';
-import { row, stack } from '../auth.css';
+import { linkReset, row, stack } from '../auth.css';
 import { headerRow, pageSubtitle, pageTitle, titleBlock } from '../dashboard/dashboard.css';
 import { appContainer } from '../page.css';
 import {
@@ -66,7 +66,6 @@ interface MovementsClientProps {
   regions: RegionDto[];
   checkpoints: BorderCheckpointDto[];
   documents: DocumentDto[];
-  defaults: MovementDefaults;
   initialFilters: MovementsFilterState;
 }
 
@@ -95,12 +94,10 @@ export function MovementsClient({
   regions,
   checkpoints,
   documents,
-  defaults,
   initialFilters,
 }: MovementsClientProps) {
   const router = useRouter();
   const [filters, setFilters] = useState<MovementsFilterState>(initialFilters);
-  const [formOpen, setFormOpen] = useState(false);
   const [editingMovement, setEditingMovement] = useState<CrossBorderMovementDto | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<CrossBorderMovementDto | null>(null);
   const [pendingId, setPendingId] = useState<string | null>(null);
@@ -198,14 +195,8 @@ export function MovementsClient({
     })),
   ];
 
-  const handleOpenCreate = () => {
-    setEditingMovement(null);
-    setFormOpen(true);
-  };
-
   const handleOpenEdit = (movement: CrossBorderMovementDto) => {
     setEditingMovement(movement);
-    setFormOpen(true);
   };
 
   const handleToggleCanceled = async (movement: CrossBorderMovementDto) => {
@@ -262,9 +253,9 @@ export function MovementsClient({
           </p>
         </div>
 
-        <Button variant="primary" onClick={handleOpenCreate}>
-          + Add movement
-        </Button>
+        <Link href="/movements/new" className={linkReset}>
+          <Button variant="primary">+ Add movement</Button>
+        </Link>
       </div>
 
       {errorMessage ? (
@@ -351,9 +342,9 @@ export function MovementsClient({
           elevation="surface0"
         >
           <div style={{ marginTop: '12px' }}>
-            <Button variant="primary" onClick={handleOpenCreate}>
-              + Log your first movement
-            </Button>
+            <Link href="/movements/new" className={linkReset}>
+              <Button variant="primary">+ Log your first movement</Button>
+            </Link>
           </div>
         </CiriUi>
       ) : filteredMovements.length === 0 ? (
@@ -468,10 +459,11 @@ export function MovementsClient({
       )}
 
       <MovementFormDialog
-        open={formOpen}
-        onOpenChange={setFormOpen}
+        open={editingMovement !== null}
+        onOpenChange={(open) => {
+          if (!open) setEditingMovement(null);
+        }}
         movement={editingMovement}
-        defaults={defaults}
         regions={regions}
         checkpoints={checkpoints}
         documents={documents}

@@ -64,6 +64,7 @@ function isPgErrorCode(error: unknown, code: string): boolean {
 function revalidateMovementPaths() {
   revalidatePath('/dashboard');
   revalidatePath('/movements');
+  revalidatePath('/movements/new');
   revalidatePath('/account');
 }
 

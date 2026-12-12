@@ -4,7 +4,7 @@ Creates a new [CrossBorderMovement](../entities/cross-border-movement.md) for th
 
 ## Trigger
 
-Server Action `createCrossBorderMovement` (`src/lib/actions/movements.ts`) — invoked by an authenticated user from `/dashboard` or `/movements`.
+Server Action `createCrossBorderMovement` (`src/lib/actions/movements.ts`) — invoked by an authenticated user from `/movements/new`.
 
 ## Touched Entities
 
@@ -35,7 +35,7 @@ Server Action `createCrossBorderMovement` (`src/lib/actions/movements.ts`) — i
    - Verify any referenced `borderCheckpointId` is either predefined (`userId IS NULL`) or owned by `session.user.id`, and if `regionId` is set, `checkpoint.regionId === regionId`.
    - Verify `proofOfCrossingDocumentId` and every `documentId` in `documentIds` belong to `session.user.id`.
    - Insert the `crossBorderMovement` row and deduplicated `crossBorderMovementDocument` join rows.
-4. Revalidate `/dashboard` and `/movements` and return the created movement.
+4. Revalidate `/dashboard`, `/movements`, `/movements/new`, and `/account`, and return the created movement.
 
 ## Postconditions
 

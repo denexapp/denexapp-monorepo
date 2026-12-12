@@ -1,6 +1,6 @@
 # Page: Dashboard
 
-Authenticated main overview displaying current location status, crossing metrics, recent movements, and a quick add-movement action.
+Authenticated main overview displaying current location status, crossing metrics, recent movements, and entry links to log a new movement.
 
 ## Route Contract
 
@@ -14,35 +14,35 @@ Authenticated main overview displaying current location status, crossing metrics
 ## Domain Links
 
 - **Reads**: [CrossBorderMovement](../../domain/entities/cross-border-movement.md), [Region](../../domain/entities/region.md), [BorderCheckpoint](../../domain/entities/border-checkpoint.md), [Document](../../domain/entities/document.md)
-- **Triggers**: [Create Cross Border Movement](../../domain/processes/create-cross-border-movement.md), [Create Border Checkpoint](../../domain/processes/create-border-checkpoint.md)
+- **Triggers**: Navigates to [New Movement](./new-movement.md) (`/movements/new?from=dashboard`)
 
 ## Composition (Regions)
 
-1. **Header Bar**: Personalized greeting (`session.user.name`) and primary "+ Add movement" `Button` (opens `MovementFormDialog`).
+1. **Header Bar**: Personalized greeting (`session.user.name`) and primary "+ Add movement" `Button` linking to `/movements/new?from=dashboard`.
 2. **Current Status Card (`CiriUi`)**: Derived from the latest non-canceled movement via `computeDashboardSummary`:
    - If latest is `arrival`: displays current region flag + name, arrival date, checkpoint (if any), and days elapsed in region.
    - If latest is `departure`: displays departed region flag + name and departure date ("In transit / departed").
-   - If no active movements: displays empty onboarding prompt.
+   - If no active movements: displays empty onboarding prompt with "+ Log your first movement" CTA linking to `/movements/new?from=dashboard`.
 3. **Summary Metrics Grid**: 4 stat cards (`CiriUi`, `elevation="surface1"`): Active Crossings, Regions Visited, Crossings This Year, Saved Documents.
-4. **Recent Movements Card (`CiriUi`)**: Latest 5 movements (showing `#number`, `name`, direction `Badge`, region, checkpoint, date, transport mode `Badge`, canceled `Badge` if applicable) + "View all movements" link to `/movements` and "Manage account & docs" link to `/account`.
+4. **Recent Movements Card (`CiriUi`)**: Latest 5 movements (showing `#number`, `name`, direction `Badge`, region, checkpoint, date, transport mode `Badge`, canceled `Badge` if applicable) + "View all movements" link to `/movements`, plus Top Regions card with links to `/account?tab=documents` and `/account?tab=checkpoints`.
 
 ## Actions
 
-| Action               | Trigger                       | Target / Process                                                                       | Success Behavior                                        | Error Behavior                                       |
-| :------------------- | :---------------------------- | :------------------------------------------------------------------------------------- | :------------------------------------------------------ | :--------------------------------------------------- |
-| Open quick add modal | Click "+ Add movement"        | Opens `MovementFormDialog` prefilled with server heuristics                            | Dialog opens                                            | N/A                                                  |
-| Create movement      | Submit `MovementFormDialog`   | [Create Cross Border Movement](../../domain/processes/create-cross-border-movement.md) | Close dialog, show status `Callout`, `router.refresh()` | Display `Callout` (`variant="danger"`) inside dialog |
-| View all movements   | Click "View all movements"    | `/movements` ([Movements](./movements.md))                                             | Client navigation                                       | N/A                                                  |
-| Manage account       | Click "Manage account & docs" | `/account` ([Account](./account.md))                                                   | Client navigation                                       | N/A                                                  |
+| Action             | Trigger                                               | Target / Process                                                    | Success Behavior  | Error Behavior |
+| :----------------- | :---------------------------------------------------- | :------------------------------------------------------------------ | :---------------- | :------------- |
+| Add movement       | Click "+ Add movement" or "+ Log your first movement" | `/movements/new?from=dashboard` ([New Movement](./new-movement.md)) | Client navigation | N/A            |
+| View all movements | Click "View all movements"                            | `/movements` ([Movements](./movements.md))                          | Client navigation | N/A            |
+| Manage documents   | Click "Manage documents"                              | `/account?tab=documents` ([Account](./account.md))                  | Client navigation | N/A            |
+| Manage checkpoints | Click "Manage checkpoints"                            | `/account?tab=checkpoints` ([Account](./account.md))                | Client navigation | N/A            |
 
 ## UI States
 
-| State                    | Condition                                  | Behavior                                                                                                                                 |
-| :----------------------- | :----------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| Loading                  | `isSubmitting` inside `MovementFormDialog` | Disable submit button while Server Action executes                                                                                       |
-| Empty                    | User has 0 movements                       | Show onboarding message in Status Card and Recent Movements with "+ Log your first movement" CTA                                         |
-| Error                    | Server Action returns `{ ok: false }`      | Render `Callout` (`variant="danger"`) inside dialog or page banner                                                                       |
-| Unauthorized / Not Found | `!session` in `page.tsx`                   | Render `AccessDeniedCard` with `role="alert"`, direct "Sign in with Passkey" / "Create Passkey Account" buttons, and "Back to home" link |
+| State                    | Condition                | Behavior                                                                                                                                    |
+| :----------------------- | :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| Loading                  | N/A                      | Server-rendered with client navigation links                                                                                                |
+| Empty                    | User has 0 movements     | Show onboarding message in Status Card and Recent Movements with "+ Log your first movement" CTA linking to `/movements/new?from=dashboard` |
+| Error                    | N/A                      | Read-only summary page; mutations happen on linked routes                                                                                   |
+| Unauthorized / Not Found | `!session` in `page.tsx` | Render `AccessDeniedCard` with `role="alert"`, direct "Sign in with Passkey" / "Create Passkey Account" buttons, and "Back to home" link    |
 
 ## Invariants
 

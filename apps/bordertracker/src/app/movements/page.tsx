@@ -3,7 +3,6 @@ import { AccessDeniedCard } from '@/components/access-denied-card';
 import { auth } from '@/lib/auth';
 import {
   getAvailableCheckpoints,
-  getMovementDefaultsForUser,
   getRegions,
   getUserDocuments,
   getUserMovements,
@@ -52,15 +51,12 @@ export default async function MovementsPage({ searchParams }: MovementsPageProps
     showCanceled: rawCanceled !== '0',
   };
 
-  const defaults = getMovementDefaultsForUser(movements, regions, requestHeaders);
-
   return (
     <MovementsClient
       movements={movements}
       regions={regions}
       checkpoints={checkpoints}
       documents={documents}
-      defaults={defaults}
       initialFilters={initialFilters}
     />
   );
