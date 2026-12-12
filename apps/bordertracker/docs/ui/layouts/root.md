@@ -12,7 +12,7 @@ Global root shell providing fonts, base styles, the `@denexapp/ciri-ui` theme co
 | Region                    | Purpose                                                  | Notes                                                                                                                                                |
 | :------------------------ | :------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Document (`html`, `body`) | Language (`en`), Geist font CSS variables, global styles | Imports `./globals.css`                                                                                                                              |
-| Header (`SiteHeader`)     | Persistent top navigation bar across all 4 routes        | Brand link (`/`), authenticated route links (`/dashboard`, `/movements`, `/account`) + user label, or "Sign in" button opening Passkey Auth `Dialog` |
+| Header (`SiteHeader`)     | Persistent top navigation bar across all routes          | Brand link (`/`), authenticated route links (`/dashboard`, `/movements`, `/account`) + user label, or "Sign in" button opening Passkey Auth `Dialog` |
 | Main (`children`)         | Active route content                                     | Wrapped inside `ThemeProvider` below `SiteHeader`                                                                                                    |
 
 ## Shared Providers & Data

@@ -54,7 +54,7 @@ interface MovementFormDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   movement?: CrossBorderMovementDto | null;
-  defaults: MovementDefaults;
+  defaults?: MovementDefaults;
   regions: ReadonlyArray<RegionDto>;
   checkpoints: ReadonlyArray<BorderCheckpointDto>;
   documents: ReadonlyArray<DocumentDto>;
@@ -85,11 +85,12 @@ export function MovementFormDialog({
   onSaved,
 }: MovementFormDialogProps) {
   const formKey = `${movement?.id ?? 'new'}-${open ? 'open' : 'closed'}`;
+  const canRenderBody = open && (movement !== null || defaults !== undefined);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent size="lg">
-        {open ? (
+        {canRenderBody ? (
           <MovementFormBody
             key={formKey}
             movement={movement}
@@ -108,7 +109,7 @@ export function MovementFormDialog({
 
 interface MovementFormBodyProps {
   movement: CrossBorderMovementDto | null;
-  defaults: MovementDefaults;
+  defaults?: MovementDefaults;
   regions: ReadonlyArray<RegionDto>;
   checkpoints: ReadonlyArray<BorderCheckpointDto>;
   documents: ReadonlyArray<DocumentDto>;
@@ -128,11 +129,11 @@ function MovementFormBody({
   const router = useRouter();
   const isEditing = movement !== null;
 
-  const initialType: MovementType = movement?.type ?? defaults.type;
+  const initialType: MovementType = movement?.type ?? defaults?.type ?? 'departure';
   const initialIsDatetime = movement?.isDatetime ?? false;
   const initialDate = movement
     ? toInputDateValue(movement.date, movement.isDatetime)
-    : (defaults.date ?? getTodayLocalDateString());
+    : (defaults?.date ?? getTodayLocalDateString());
   const initialName = movement?.name ?? formatMovementName(initialType, initialDate);
 
   const [type, setType] = useState<MovementType>(initialType);
@@ -140,16 +141,16 @@ function MovementFormBody({
   const [date, setDate] = useState(initialDate);
   const [name, setName] = useState(initialName);
   const [isNameEdited, setIsNameEdited] = useState(isEditing);
-  const [number, setNumber] = useState(String(movement?.number ?? defaults.number));
+  const [number, setNumber] = useState(String(movement?.number ?? defaults?.number ?? 1));
   const [regionId, setRegionId] = useState<string>(
-    movement?.regionId ?? defaults.regionId ?? NONE_VALUE,
+    movement?.regionId ?? defaults?.regionId ?? NONE_VALUE,
   );
   const [checkpointId, setCheckpointId] = useState<string>(
     movement?.borderCheckpointId ?? NONE_VALUE,
   );
   const [addingCustomCheckpoint, setAddingCustomCheckpoint] = useState(false);
   const [newCheckpointName, setNewCheckpointName] = useState('');
-  const [way, setWay] = useState<string>(movement?.way ?? defaults.way ?? NONE_VALUE);
+  const [way, setWay] = useState<string>(movement?.way ?? defaults?.way ?? NONE_VALUE);
   const [stampPage, setStampPage] = useState(movement?.stampPage ? String(movement.stampPage) : '');
   const [additionalStatus, setAdditionalStatus] = useState<MovementAdditionalStatus[]>(
     movement?.additionalStatus ?? [],

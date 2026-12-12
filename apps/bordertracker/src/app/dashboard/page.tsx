@@ -3,7 +3,6 @@ import { AccessDeniedCard } from '@/components/access-denied-card';
 import { auth } from '@/lib/auth';
 import {
   getAvailableCheckpoints,
-  getMovementDefaultsForUser,
   getRegions,
   getUserDocuments,
   getUserMovements,
@@ -27,8 +26,6 @@ export default async function DashboardPage() {
     getUserDocuments(session.user.id),
   ]);
 
-  const defaults = getMovementDefaultsForUser(movements, regions, requestHeaders);
-
   return (
     <DashboardClient
       user={{ id: session.user.id, name: session.user.name }}
@@ -36,7 +33,6 @@ export default async function DashboardPage() {
       regions={regions}
       checkpoints={checkpoints}
       documents={documents}
-      defaults={defaults}
     />
   );
 }

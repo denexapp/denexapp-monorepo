@@ -4,7 +4,7 @@ Permanently deletes a [CrossBorderMovement](../entities/cross-border-movement.md
 
 ## Trigger
 
-Server Action `deleteCrossBorderMovement` (`src/lib/actions/movements.ts`) — invoked by an authenticated user from `/movements`.
+Server Action `deleteCrossBorderMovement` (`src/lib/actions/movements.ts`) — invoked by an authenticated user from `/movements` or when discarding a draft in `/movements/new`.
 
 ## Touched Entities
 
@@ -20,7 +20,7 @@ Server Action `deleteCrossBorderMovement` (`src/lib/actions/movements.ts`) — i
 1. Verify session; abort with `UNAUTHORIZED` if missing.
 2. Fetch target movement by `id`; abort with `NOT_FOUND` if missing or `FORBIDDEN` if owned by another user.
 3. Delete the `crossBorderMovement` record (`crossBorderMovementDocument` rows cascade automatically).
-4. Revalidate `/dashboard` and `/movements`.
+4. Revalidate `/dashboard`, `/movements`, `/movements/new`, and `/account`.
 
 ## Postconditions
 

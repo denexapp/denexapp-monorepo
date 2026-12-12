@@ -1,9 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import Link from 'next/link';
-import { Badge, Button, Callout, CiriUi } from '@denexapp/ciri-ui';
-import { MovementFormDialog } from '@/components/movement-form-dialog';
+import { Badge, Button, CiriUi } from '@denexapp/ciri-ui';
 import { computeDashboardSummary } from '@/lib/domain/heuristics';
 import {
   MOVEMENT_TYPE_LABELS,
@@ -11,7 +10,6 @@ import {
   type BorderCheckpointDto,
   type CrossBorderMovementDto,
   type DocumentDto,
-  type MovementDefaults,
   type RegionDto,
 } from '@/lib/domain/types';
 import { helperText, linkReset, row, stack } from '../auth.css';
@@ -45,7 +43,6 @@ interface DashboardClientProps {
   regions: RegionDto[];
   checkpoints: BorderCheckpointDto[];
   documents: DocumentDto[];
-  defaults: MovementDefaults;
 }
 
 function formatDateDisplay(iso: string, isDatetime: boolean): string {
@@ -74,11 +71,7 @@ export function DashboardClient({
   regions,
   checkpoints,
   documents,
-  defaults,
 }: DashboardClientProps) {
-  const [addOpen, setAddOpen] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
-
   const regionsById = useMemo(() => new Map(regions.map((r) => [r.id, r])), [regions]);
   const checkpointsById = useMemo(
     () => new Map(checkpoints.map((cp) => [cp.id, cp])),
@@ -99,9 +92,9 @@ export function DashboardClient({
           elevation="surface0"
         >
           <div className={statusMetaRow}>
-            <Button variant="primary" onClick={() => setAddOpen(true)}>
-              + Log your first movement
-            </Button>
+            <Link href="/movements/new?from=dashboard" className={linkReset}>
+              <Button variant="primary">+ Log your first movement</Button>
+            </Link>
           </div>
         </CiriUi>
       );
@@ -171,16 +164,10 @@ export function DashboardClient({
             Overview of your current location, border crossing totals, and recent activity.
           </p>
         </div>
-        <Button variant="primary" onClick={() => setAddOpen(true)}>
-          + Add movement
-        </Button>
+        <Link href="/movements/new?from=dashboard" className={linkReset}>
+          <Button variant="primary">+ Add movement</Button>
+        </Link>
       </div>
-
-      {statusMessage ? (
-        <Callout variant="success" role="status">
-          {statusMessage}
-        </Callout>
-      ) : null}
 
       {renderStatusCard()}
 
@@ -296,16 +283,6 @@ export function DashboardClient({
           </CiriUi>
         </div>
       </div>
-
-      <MovementFormDialog
-        open={addOpen}
-        onOpenChange={setAddOpen}
-        defaults={defaults}
-        regions={regions}
-        checkpoints={checkpoints}
-        documents={documents}
-        onSaved={setStatusMessage}
-      />
     </main>
   );
 }
