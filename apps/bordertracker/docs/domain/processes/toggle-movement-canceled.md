@@ -23,11 +23,11 @@ Server Action `toggleMovementCanceled` (`src/lib/actions/movements.ts`) — invo
    - If `'canceled'` is present, remove `'canceled'`.
    - Otherwise, append `'canceled'` (preserving unique elements).
 4. Persist updated `additionalStatus` and `updatedAt`.
-5. Revalidate `/dashboard` and `/movements`.
+5. Revalidate `/movements`, `/movements/new`, and `/account`.
 
 ## Postconditions
 
-- `CrossBorderMovement.additionalStatus` reflects the toggled `canceled` state, and dashboard stay-duration calculations include/exclude the movement accordingly.
+- `CrossBorderMovement.additionalStatus` reflects the toggled `canceled` state, and movement heuristics and timeline filtering include/exclude the movement accordingly.
 
 ## Errors & Edge Cases
 

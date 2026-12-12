@@ -85,8 +85,14 @@ export const navLinkActive = style({
 
 export const rightGroup = style({
   display: 'flex',
+  flexWrap: 'wrap',
   alignItems: 'center',
   gap: vars.space['3'],
+});
+
+export const addMovementButton = style({
+  flexShrink: 0,
+  whiteSpace: 'nowrap',
 });
 
 export const userPill = style({

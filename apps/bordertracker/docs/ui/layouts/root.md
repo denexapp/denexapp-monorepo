@@ -9,11 +9,11 @@ Global root shell providing fonts, base styles, the `@denexapp/ciri-ui` theme co
 
 ## Regions & Slots
 
-| Region                    | Purpose                                                  | Notes                                                                                                                                                |
-| :------------------------ | :------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Document (`html`, `body`) | Language (`en`), Geist font CSS variables, global styles | Imports `./globals.css`                                                                                                                              |
-| Header (`SiteHeader`)     | Persistent top navigation bar across all routes          | Brand link (`/`), authenticated route links (`/dashboard`, `/movements`, `/account`) + user label, or "Sign in" button opening Passkey Auth `Dialog` |
-| Main (`children`)         | Active route content                                     | Wrapped inside `ThemeProvider` below `SiteHeader`                                                                                                    |
+| Region                    | Purpose                                                  | Notes                                                                                                                                                                                                      |
+| :------------------------ | :------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Document (`html`, `body`) | Language (`en`), Geist font CSS variables, global styles | Imports `./globals.css`                                                                                                                                                                                    |
+| Header (`SiteHeader`)     | Persistent top navigation bar across all routes          | Brand link (`/`), authenticated route links (`/movements`, `/account`), `+ Add movement` primary button (`/movements/new`), and user label (`/account`), or "Sign in" button opening Passkey Auth `Dialog` |
+| Main (`children`)         | Active route content                                     | Wrapped inside `ThemeProvider` below `SiteHeader`                                                                                                                                                          |
 
 ## Shared Providers & Data
 

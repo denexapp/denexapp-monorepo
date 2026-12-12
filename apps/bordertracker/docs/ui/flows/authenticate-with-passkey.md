@@ -6,7 +6,7 @@ End-to-end passkey-only authentication journey from the Welcome page, the persis
 
 - [Home](../pages/home.md) -> clicks "Sign in with Passkey" or "Create Passkey Account"
 - [Root](../layouts/root.md) (`SiteHeader`) -> clicks "Sign in" to open Passkey Auth `Dialog`
-- [Dashboard](../pages/dashboard.md), [Movements](../pages/movements.md), or [Account](../pages/account.md) when unauthenticated -> clicks passkey buttons inside `AccessDeniedCard`
+- [Movements](../pages/movements.md), [New Movement](../pages/new-movement.md), or [Account](../pages/account.md) when unauthenticated -> clicks passkey buttons inside `AccessDeniedCard`
 
 ## Steps
 
@@ -19,8 +19,8 @@ End-to-end passkey-only authentication journey from the Welcome page, the persis
    - Submitting calls `authClient.passkey.addPasskey({ createSession: true, context })` with the sanitized display name (`sanitizeDisplayName`), which `registration.resolveUser` in `src/lib/auth.ts` passes to WebAuthn (`name` and `displayName`) and `afterVerification` saves as the created `user.name`.
 3. **WebAuthn Verification**: Browser completes the WebAuthn prompt and Better Auth sets the session cookie.
 4. **Post-Auth Navigation**:
-   - From [Home](../pages/home.md) (or header `Dialog` while on `/`): navigate via `router.push('/dashboard')` + `router.refresh()`.
-   - From `AccessDeniedCard` (or header `Dialog` while on `/dashboard`, `/movements`, `/account`): close modal if open and call `router.refresh()` so the guarded Server Component unlocks the current route in place.
+   - From [Home](../pages/home.md) (or header `Dialog` while on `/`): navigate via `router.push('/movements')` + `router.refresh()`.
+   - From `AccessDeniedCard` (or header `Dialog` while on `/movements`, `/movements/new`, `/account`): close modal if open and call `router.refresh()` so the guarded Server Component unlocks the current route in place.
 
 ## State & Navigation Rules
 

@@ -20,7 +20,7 @@ Server Action `deleteCrossBorderMovement` (`src/lib/actions/movements.ts`) — i
 1. Verify session; abort with `UNAUTHORIZED` if missing.
 2. Fetch target movement by `id`; abort with `NOT_FOUND` if missing or `FORBIDDEN` if owned by another user.
 3. Delete the `crossBorderMovement` record (`crossBorderMovementDocument` rows cascade automatically).
-4. Revalidate `/dashboard`, `/movements`, `/movements/new`, and `/account`.
+4. Revalidate `/movements`, `/movements/new`, and `/account`.
 
 ## Postconditions
 

@@ -21,7 +21,7 @@ Server Action `deleteBorderCheckpoint` (`src/lib/actions/checkpoints.ts`) — in
 1. Verify session; abort with `UNAUTHORIZED` if missing.
 2. Fetch target checkpoint by `id`; abort with `NOT_FOUND` if missing, `FORBIDDEN` if `userId === null` (predefined) or owned by another user.
 3. Delete the `borderCheckpoint` record (`CrossBorderMovement.borderCheckpointId` becomes `null` via `onDelete: set null`).
-4. Revalidate `/account`, `/movements`, and `/dashboard`.
+4. Revalidate `/account` and `/movements`.
 
 ## Postconditions
 

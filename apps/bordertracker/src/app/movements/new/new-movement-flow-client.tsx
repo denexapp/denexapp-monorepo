@@ -48,7 +48,7 @@ import {
   type TransportMode,
 } from '@/lib/domain/types';
 import { linkReset } from '../../auth.css';
-import { pageSubtitle, pageTitle, titleBlock } from '../../dashboard/dashboard.css';
+import { pageSubtitle, pageTitle, titleBlock } from '../../page.css';
 import { FLOW_STEPS, type FlowStepId } from './flow-steps';
 import {
   checkboxGrid,
@@ -89,7 +89,6 @@ export interface NewMovementFlowClientProps {
   currentUserId: string;
   initialMovement: CrossBorderMovementDto | null;
   initialStep: FlowStepId;
-  returnHref: '/dashboard' | '/movements';
   defaults: MovementDefaults;
   regions: ReadonlyArray<RegionDto>;
   checkpoints: ReadonlyArray<BorderCheckpointDto>;
@@ -191,7 +190,6 @@ export function NewMovementFlowClient({
   currentUserId,
   initialMovement,
   initialStep,
-  returnHref,
   defaults,
   regions,
   checkpoints,
@@ -245,9 +243,6 @@ export function NewMovementFlowClient({
     const params = new URLSearchParams();
     params.set('id', movementId);
     params.set('step', step);
-    if (returnHref === '/dashboard') {
-      params.set('from', 'dashboard');
-    }
     router.replace(`/movements/new?${params.toString()}`, { scroll: false });
   };
 
@@ -269,7 +264,7 @@ export function NewMovementFlowClient({
         return;
       }
       setDiscardOpen(false);
-      router.push(returnHref);
+      router.push('/movements');
       router.refresh();
     } finally {
       setIsDiscarding(false);
@@ -277,15 +272,14 @@ export function NewMovementFlowClient({
   };
 
   const activeStepMeta = FLOW_STEPS.find((s) => s.id === currentStep) ?? FLOW_STEPS[0];
-  const backLabel = returnHref === '/dashboard' ? '← Back to dashboard' : '← Back to movements';
   const stepKey = `${savedMovement?.id ?? 'new'}-${currentStep}`;
 
   return (
     <main className={flowContainer}>
       <div className={topNavRow}>
-        <Link href={returnHref} className={linkReset}>
+        <Link href="/movements" className={linkReset}>
           <Button type="button" variant="ghost" size="sm">
-            {backLabel}
+            ← Back to movements
           </Button>
         </Link>
 
@@ -388,7 +382,6 @@ export function NewMovementFlowClient({
             key={stepKey}
             savedMovement={savedMovement}
             defaults={defaults}
-            returnHref={returnHref}
             isSubmitting={isSubmitting}
             onStartSubmit={() => {
               setErrorMessage(null);
@@ -422,7 +415,6 @@ export function NewMovementFlowClient({
             hasSavedLocation={savedSteps.has('location')}
             regions={regions}
             checkpoints={localCheckpoints}
-            returnHref={returnHref}
             isSubmitting={isSubmitting}
             onBack={() => handleGoToStep('basics')}
             onStartSubmit={() => {
@@ -454,7 +446,6 @@ export function NewMovementFlowClient({
             savedMovement={savedMovement}
             defaults={defaults}
             hasSavedTransport={savedSteps.has('transport')}
-            returnHref={returnHref}
             isSubmitting={isSubmitting}
             onBack={() => handleGoToStep('location')}
             onStartSubmit={() => {
@@ -480,7 +471,6 @@ export function NewMovementFlowClient({
             key={stepKey}
             savedMovement={savedMovement}
             documents={documents}
-            returnHref={returnHref}
             isSubmitting={isSubmitting}
             onBack={() => handleGoToStep('transport')}
             onStartSubmit={() => {
@@ -518,7 +508,7 @@ export function NewMovementFlowClient({
             onEndSubmit={() => setIsSubmitting(false)}
             onError={setErrorMessage}
             onFinished={() => {
-              router.push(returnHref);
+              router.push('/movements');
               router.refresh();
             }}
           />
@@ -575,7 +565,6 @@ export function NewMovementFlowClient({
 interface BasicsStepProps {
   savedMovement: CrossBorderMovementDto | null;
   defaults: MovementDefaults;
-  returnHref: '/dashboard' | '/movements';
   isSubmitting: boolean;
   onStartSubmit: () => void;
   onEndSubmit: () => void;
@@ -587,7 +576,6 @@ interface BasicsStepProps {
 function BasicsStep({
   savedMovement,
   defaults,
-  returnHref,
   isSubmitting,
   onStartSubmit,
   onEndSubmit,
@@ -701,7 +689,7 @@ function BasicsStep({
               Discard movement
             </Button>
           ) : (
-            <Link href={returnHref} className={linkReset}>
+            <Link href="/movements" className={linkReset}>
               <Button type="button" variant="ghost">
                 Cancel
               </Button>
@@ -725,7 +713,6 @@ interface LocationStepProps {
   hasSavedLocation: boolean;
   regions: ReadonlyArray<RegionDto>;
   checkpoints: ReadonlyArray<BorderCheckpointDto>;
-  returnHref: '/dashboard' | '/movements';
   isSubmitting: boolean;
   onBack: () => void;
   onStartSubmit: () => void;
@@ -742,7 +729,6 @@ function LocationStep({
   hasSavedLocation,
   regions,
   checkpoints,
-  returnHref,
   isSubmitting,
   onBack,
   onStartSubmit,
@@ -916,7 +902,7 @@ function LocationStep({
           <Button type="button" variant="ghost" disabled={isSubmitting} onClick={onBack}>
             Back
           </Button>
-          <Link href={returnHref} className={linkReset}>
+          <Link href="/movements" className={linkReset}>
             <Button type="button" variant="outline" disabled={isSubmitting}>
               Done for now
             </Button>
@@ -936,7 +922,6 @@ interface TransportStepProps {
   savedMovement: CrossBorderMovementDto;
   defaults: MovementDefaults;
   hasSavedTransport: boolean;
-  returnHref: '/dashboard' | '/movements';
   isSubmitting: boolean;
   onBack: () => void;
   onStartSubmit: () => void;
@@ -949,7 +934,6 @@ function TransportStep({
   savedMovement,
   defaults,
   hasSavedTransport,
-  returnHref,
   isSubmitting,
   onBack,
   onStartSubmit,
@@ -1015,7 +999,7 @@ function TransportStep({
           <Button type="button" variant="ghost" disabled={isSubmitting} onClick={onBack}>
             Back
           </Button>
-          <Link href={returnHref} className={linkReset}>
+          <Link href="/movements" className={linkReset}>
             <Button type="button" variant="outline" disabled={isSubmitting}>
               Done for now
             </Button>
@@ -1034,7 +1018,6 @@ function TransportStep({
 interface DocumentsStepProps {
   savedMovement: CrossBorderMovementDto;
   documents: ReadonlyArray<DocumentDto>;
-  returnHref: '/dashboard' | '/movements';
   isSubmitting: boolean;
   onBack: () => void;
   onStartSubmit: () => void;
@@ -1046,7 +1029,6 @@ interface DocumentsStepProps {
 function DocumentsStep({
   savedMovement,
   documents,
-  returnHref,
   isSubmitting,
   onBack,
   onStartSubmit,
@@ -1160,7 +1142,7 @@ function DocumentsStep({
           <Button type="button" variant="ghost" disabled={isSubmitting} onClick={onBack}>
             Back
           </Button>
-          <Link href={returnHref} className={linkReset}>
+          <Link href="/movements" className={linkReset}>
             <Button type="button" variant="outline" disabled={isSubmitting}>
               Done for now
             </Button>

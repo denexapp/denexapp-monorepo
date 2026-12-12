@@ -67,7 +67,3 @@ export function getPrevFlowStep(step: FlowStepId): FlowStepId | null {
   }
   return FLOW_STEPS[currentIndex - 1].id;
 }
-
-export function resolveReturnHref(rawFrom: string | undefined): '/dashboard' | '/movements' {
-  return rawFrom === 'dashboard' ? '/dashboard' : '/movements';
-}

@@ -35,8 +35,7 @@ import {
   type RegionDto,
 } from '@/lib/domain/types';
 import { linkReset, row, stack } from '../auth.css';
-import { headerRow, pageSubtitle, pageTitle, titleBlock } from '../dashboard/dashboard.css';
-import { appContainer } from '../page.css';
+import { appContainer, headerRow, pageSubtitle, pageTitle, titleBlock } from '../page.css';
 import {
   cardActions,
   cardHeading,
